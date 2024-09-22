@@ -168,43 +168,7 @@ setups:
     A descriptive name for the setup configuration. This helps in identifying different setups, especially when multiple configurations are used.
 
   - **`instrument`:**  
-    A list of commands that configure the instruments before measurements begin. 
-
-    **Common Instrument Commands:**
-    
-    - **`reset()`:**  
-      Resets the instrument to its default state.
-      
-    - **`vlist`:**  
-      Defines a list of voltage values to sweep during the measurement.
-      
-    - **`points`:**  
-      Determines the number of points in the voltage sweep based on the length of `vlist`.
-
-    - **Trigger Configuration:**  
-      Sets up timers and events to synchronize measurement actions.
-
-    - **SMU Configuration:**  
-      - **`smua` and `smub`:**  
-        Configure Source Measure Units A and B respectively, setting their functions, voltage levels, compliance limits, and measurement parameters.
-
-    - **Buffer Configuration:**  
-      - **`clear()`:**  
-        Clears data buffers to ensure previous measurements do not interfere with new ones.
-      - **`appendmode`:**  
-        Determines how new data is added to the buffer.
-      - **`collectsourcevalues`:**  
-        Stores source values alongside measurements in the buffer.
-
-    - **Measurement Parameters:**  
-      - **`nplc`:**  
-        Sets the integration time for measurements. Higher values mean longer integration times, which can improve accuracy but slow down measurements.
-      - **`autozero`:**  
-        Configures auto-zeroing behavior to reduce measurement drift.
-      - **`lowrangei`:**  
-        Sets the lowest current range for autoranging.
-      - **`delay`:**  
-        Introduces a delay to allow current to stabilize before taking measurements.
+    A list of commands that configure the instruments before measurements begin. Read the corresponding instrument usage manual for a correct syntax and config explanations. 
 
   - **`program`:**  
     A dictionary containing additional configurations for program execution, such as validation rules and conditions.
@@ -251,14 +215,12 @@ setups:
   - Ensure proper indentation as YAML is sensitive to spaces.
   - Use quotes for strings that contain special characters or spaces.
   - Use `!!float` to explicitly define floating-point numbers, ensuring accurate type handling.
+
 **Additional Resources:**
 
 - **PyVISA Methods Documentation:**  
   To understand the syntax and capabilities of the commands used, refer to the [PyVISA Documentation](https://pyvisa.readthedocs.io/en/latest/introduction/rvalues.html).
 
-
-- **Commenting:**
-  - Use `#` to add comments for clarity. This helps others understand the purpose of each command and configuration.
 
 ---
 
